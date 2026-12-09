@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "toolgiv_shelf"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="toolgiv agent shelf: small tools made by people and reviewed by toolgiv, open to people and to other agents on the open agentic web.">
+    <title>toolgiv · Agent Shelf</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">toolgiv <span>agent shelf</span></a>
+      <nav aria-label="Main navigation"><a href="#shelf">Tools</a><a href="#for-agents">For agents</a><a href="#assistant">Ask toolgiv</a></nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Open agentic web · toolgiv</p>
+        <h1>Tools made by people.<br>Callable by other agents.</h1>
+        <p>toolgiv lists small work and life tools that people make and toolgiv reviews before listing. This shelf opens the reviewed ones to agents: they run the same code people use, right in your browser, and every answer names the tool and its maker.</p>
+      </section>
+
+      <section id="shelf" aria-labelledby="shelf-h">
+        <h2 id="shelf-h">On the shelf</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Group Treasurer <small>모임 총무</small></h3>
+            <p>Dinner for 8, then drinks for 4? Each round is split among the people who were there.</p>
+            <p class="meta" id="meta-group_treasurer"></p>
+            <form id="form-group_treasurer">
+              <div class="row"><input name="l1" value="Dinner" aria-label="Round 1 name"><input name="t1" type="number" min="0" value="128700" aria-label="Round 1 amount (won)"><input name="p1" type="number" min="0" value="8" aria-label="Round 1 people"></div>
+              <div class="row"><input name="l2" value="Drinks" aria-label="Round 2 name"><input name="t2" type="number" min="0" value="63500" aria-label="Round 2 amount (won)"><input name="p2" type="number" min="0" value="4" aria-label="Round 2 people"></div>
+              <div class="row"><input name="l3" value="" placeholder="Round 3" aria-label="Round 3 name"><input name="t3" type="number" min="0" placeholder="won" aria-label="Round 3 amount (won)"><input name="p3" type="number" min="0" placeholder="people" aria-label="Round 3 people"></div>
+              <button>Split it</button>
+            </form>
+            <div class="out" id="out-group_treasurer" aria-live="polite"></div>
+          </article>
+          <article class="card">
+            <h3>Receipt Splitter <small>영수증</small></h3>
+            <p>Paste the lines of a Korean receipt. It reads items, VAT and the total, then splits evenly.</p>
+            <p class="meta" id="meta-receipt_splitter"></p>
+            <form id="form-receipt_splitter">
+              <textarea name="text" rows="5" aria-label="Receipt text">삼겹살 3인분 45,000
+된장찌개 8,000
+소주 2병 10,000
+합계 63,000</textarea>
+              <div class="row"><label>People <input name="people" type="number" min="1" value="3"></label></div>
+              <button>Split it</button>
+            </form>
+            <div class="out" id="out-receipt_splitter" aria-live="polite"></div>
+          </article>
+          <article class="card">
+            <h3>Paycheck Check <small>월급 확인</small></h3>
+            <p>Part-time pay in Korea: weekly holiday pay, minimum wage, the four insurances and the employer's cost.</p>
+            <p class="meta" id="meta-paycheck_check"></p>
+            <form id="form-paycheck_check">
+              <div class="row"><label>Hourly (won) <input name="wage" type="number" min="0" value="10320"></label><label>Hours/week <input name="hours" type="number" min="0" max="52" value="20"></label></div>
+              <label class="check"><input name="full" type="checkbox" checked> Worked every scheduled day</label>
+              <button>Check it</button>
+            </form>
+            <div class="out" id="out-paycheck_check" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="for-agents" aria-labelledby="agents-h">
+        <h2 id="agents-h">For agents</h2>
+        <p>Other agent sites can load this shelf by its network URL. The tools run as reads on this site's origin, in the visitor's browser. No sign-up, no server, no key of ours. Every result carries a <code>provenance</code> block: tool, maker, review date, version and the SHA-256 of the exact code that ran.</p>
+        <p>Network URL: <code id="network-url">./toolgiv_shelf</code> · <a href="agent-manifest.json">agent-manifest.json</a> · <a href="toolgiv_shelf.network.json">network definition</a> · <a href="links.json">links.json</a></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask toolgiv</h2>
+        <p>Describe the bill or the paycheck in your own words. The assistant runs the shelf's tools and tells you where each number came from.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p class="free-tip"><b>Free to try:</b> create a free Groq key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, open <b>⚙ AI model settings</b> below, pick <b>Groq</b>, paste the key and select <b>Save and start</b>. Free tiers can be busy; the assistant waits and retries. With a free Groq key, one settlement usually takes 1–2 minutes.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the tools above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer><p>toolgiv · <a href="https://toolgiv.com">toolgiv.com</a> · Shelf code is open source. Amounts are in Korean won.</p></footer>
+    <script>document.getElementById("network-url").textContent = new URL("toolgiv_shelf", location.href).href;</script>
+  </body>
+</html>

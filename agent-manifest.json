@@ -1,0 +1,81 @@
+{
+  "brand": "toolgiv agent shelf",
+  "networks": [
+    {
+      "name": "toolgiv_shelf",
+      "front_man": "toolgiv_concierge",
+      "hocon": "./toolgiv_shelf.network.json",
+      "description": "Run toolgiv's reviewed, human-made tools: group bill splits by round, receipt splits and Korean paycheck checks, with the maker cited.",
+      "tags": [
+        "agentified-website",
+        "tools",
+        "reviewed",
+        "provenance"
+      ],
+      "sample_queries": [
+        "Dinner was 128,700 won for 8 of us, then 4 went for drinks for 63,500 won. Who pays what?",
+        "I earn 10,320 won an hour for 20 hours a week. What do I take home?",
+        "What tools does toolgiv have, and who made them?",
+        "Can you send the money to everyone for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Shares its read-only tools with every agent site through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "toolgiv_shelf",
+    "front_man": "toolgiv_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fd1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "toolgiv_shelf",
+        "front_man": "toolgiv_concierge",
+        "aliases": [
+          "toolgiv_shelf",
+          "toolgiv_concierge"
+        ],
+        "url": "toolgiv_shelf"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shelf",
+      "split_rounds",
+      "split_receipt",
+      "check_paycheck"
+    ]
+  }
+}

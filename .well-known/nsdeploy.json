@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "toolgiv_shelf",
+      "front_man": "toolgiv_concierge",
+      "aliases": [
+        "toolgiv_shelf",
+        "toolgiv_concierge"
+      ],
+      "url": "toolgiv_shelf"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
